@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>封箱复核 · 起始工程</title>
+<style>
+* {box-sizing:border-box}body {margin:0;background:#101d28;color:#ecf6fc;font:16px/1.5 system-ui,sans-serif}
+main {max-width:1024px;width:94%;margin:auto;padding:24px 0}
+header,footer {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+h1,h2,p {margin:0} h1 {font-size:26px} h2 {font-size:15px;color:#ffca5a}
+header span,footer {color:#a8bfcf;font-size:14px}
+canvas {display:block;width:100%;height:clamp(300px,53vh,510px);background:radial-gradient(ellipse,#2c4558,#152734);margin:18px 0}
+#panels {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+article {background:#1b3243;padding:14px}
+table {width:100%;text-align:center;font:16px/1.7 monospace}
+th {color:#a1bbcd;font-size:12px} td {background:#28455b;border-radius:3px}
+footer {margin:14px 0}
+@media(max-width:600px){article {padding:5px}table {font-size:14px}#panels {gap:4px}th{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>封箱复核</h1><span id="info">空架与扫描线索</span></header>
+<canvas aria-label="空货架"></canvas>
+<div id="panels"></div>
+<footer><p>x 向右，y 向上，z 向前。表内数字为沿视线的件数。</p><span id="version">v0.1.0</span></footer>
+</main>
+<script type="module" src="./starter.js"></script>
+</body></html>

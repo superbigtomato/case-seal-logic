@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1721">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="screen.css">
+<title>封箱复核 · 泊位 07</title>
+</head>
+<body>
+<header class="wrap">
+  <div class="identity">
+    <svg width="43" height="43" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#ffd069" d="M24 1 45 12 24 23 3 12Z"/>
+      <path fill="#e99728" d="M3 15 22 25 22 47 3 36Z"/>
+      <path fill="#ffbc48" d="M26 25 45 15V36L26 47Z"/>
+      <path fill="#122534" d="m11 7 20 11v9l5-3v-9L16 5zM7 29l10 5v4L7 33Z"/>
+    </svg>
+    <div><h1>封箱复核</h1><p>泊位 07 <i></i> 夜班货检</p></div>
+  </div>
+  <button id="help"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.7 7A2.5 2.5 0 1 1 11 9.7q-1 .5-1 1.6m0 2.8v.2"/></svg>操作手册</button>
+</header>
+<main class="wrap">
+  <section class="bay" aria-label="货架操作区">
+    <div class="toolbar">
+      <div class="tabs" id="views" role="group" aria-label="视角">
+        <button data-view="free" aria-pressed="true">立体</button>
+        <button data-view="front">正视</button>
+        <button data-view="right">右视</button>
+        <button data-view="top">顶视</button>
+      </div>
+      <div class="actions">
+        <button id="undo" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h9a5 5 0 0 1 0 10H8M7 3 3 7l4 4"/></svg>撤回</button>
+        <button id="reset"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7a7 7 0 1 1 1 7M3 2v5h5"/></svg>重置</button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="rack" aria-label="三维货架，拖动旋转，点格放置或移除。也可在下方使用键盘选格。"></canvas>
+      <div id="labels" aria-hidden="true"></div>
+      <div class="hud"><span id="orientation">立体全览</span><span id="coord">xyz　—</span></div>
+      <div class="guide" id="guide">拖动旋转　·　点格放货　·　选层查看内部</div>
+      <div id="toast" role="status"></div>
+    </div>
+    <div class="toolbar bottom">
+      <label id="slice-label">切层 · z 轴</label>
+      <div class="tabs" id="layers" role="group" aria-labelledby="slice-label">
+        <button data-layer="0" aria-pressed="true">全架</button>
+        <button data-layer="1">1</button>
+        <button data-layer="2">2</button>
+        <button data-layer="3">3</button>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <section class="panel" aria-label="扫描数据">
+      <div class="row"><h2>三面扫描</h2><span class="meter"><b id="matches">0</b> / 27 线吻合</span></div>
+      <div id="scans"></div>
+      <p class="hint">大数字为目标，短线为已放数量。<span class="ok">绿</span>为吻合，<span class="bad">!</span> 为超额。</p>
+    </section>
+    <section class="panel" aria-label="封签记录">
+      <div class="row"><h2>封签读数</h2><span class="seal-note">333 与 311 的占用合计</span></div>
+      <div class="tabs" id="seals" role="group" aria-label="封签读数">
+        <button data-seal="none" aria-pressed="true">无记录</button>
+        <button data-seal="0">0</button><button data-seal="1">1</button><button data-seal="2">2</button>
+      </div>
+    </section>
+    <section class="panel verify" aria-label="核验操作">
+      <div class="row"><span>已放货物</span><div class="tally"><strong id="count">0</strong> / 12 件</div></div>
+      <div class="progress" aria-hidden="true"></div>
+      <div id="status" data-state="idle" role="status">
+        <strong id="verdict">待核验</strong><p id="message">还原 12 件货物，证据唯一才能放行。</p>
+      </div>
+      <button id="check">核验<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10 5 5 9-10"/></svg></button>
+    </section>
+  </aside>
+  <section class="manifest">
+    <div class="inventory">
+      <span>已占格位</span><output id="occupied">空架</output>
+    </div>
+    <form id="manual">
+      <label for="address">键盘选格</label>
+      <input id="address" inputmode="numeric" placeholder="xyz" maxlength="3" autocomplete="off" aria-describedby="format">
+      <button>放入 / 移除</button>
+    </form>
+    <span class="sr" id="format">三位格号，x、y、z 每位为 1 到 3</span>
+  </section>
+</main>
+<footer class="wrap"><span>x 向右　y 向上　z 向前</span><span id="version">v0.1.0</span></footer>
+<dialog aria-labelledby="manual-title">
+  <div class="row"><h2 id="manual-title">操作手册</h2><button id="close" autofocus>关闭</button></div>
+  <h3>任务</h3><p>货箱已经封好。依据透视扫描和封签，复原 12 台仪器的位置。仅当全部证据指向同一种摆法，才能放行。</p>
+  <h3>定位货格</h3><p>每格用 xyz 编号。x 向右，y 向上，z 向前，均为 1 至 3。拖动旋转，单击最近的格子放入或移除一件。先选正、右、顶视，再选深度层，即可操作内部九格。也可以输入三位格号，按回车切换占用。</p>
+  <h3>读扫描表</h3><p>每格数字表示沿视线穿过的目标件数，前后都算。数字 3 表示三个位置都占用，0 则都空。下方短线表示当前放了几件，绿色表示吻合，红色叹号表示超额。即使切层，统计也涵盖所有层。</p>
+  <h3>看封签</h3><p>封签只记 333 与 311 两个货格的占用总数。切换记录后按「核验」。摆放假设本身不能消除证据的歧义。若线索互相冲突，将拒绝放行。</p>
+  <h3>撤回与重置</h3><p>撤回上一次放货、移除或更改封签。视角不写入历史。重置会清空全部操作，回到最初的空架。</p>
+</dialog>
+<script type="module" src="./play.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>封箱复核 · 操作测试</title>
+<style>
+* {box-sizing:border-box}
+body {margin:auto;background:#0d1c27;color:#f1f5f7;font:15px/1.6 system-ui,sans-serif;width:min(1160px,96%)}
+header,footer {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1 {font-size:24px}h2 {font-size:18px}
+a {color:#a4dfff}
+table {border-collapse:collapse;width:100%;table-layout:fixed;background:#162b3a}
+th,td {text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #355064;overflow-wrap:anywhere}
+th {color:#b2c5d2}
+th:first-child,th:last-child {width:65px}
+.pass {color:#81efce}.fail {color:#ffa7a7}
+#result {font-size:22px;color:#ffc353}
+iframe {display:block;width:100%;height:790px;border:0}
+footer {padding:18px 0;color:#b5cddd}
+@media(max-width:590px){th,td{padding:6px;font-size:12px}th:first-child,th:last-child{width:46px}}
+</style></head>
+<body>
+<header><h1>封箱复核 · 操作测试</h1><strong id="result" role="status">运行中</strong></header>
+<p>在下方真实游戏中模拟指针和按钮操作。刷新此页可从空盘重跑。</p>
+<table><thead><tr><th>需求</th><th>预期</th><th>实测</th><th>得分</th></tr></thead><tbody></tbody></table>
+<h2>测试画面</h2>
+<iframe title="测试用独立游戏"></iframe>
+<footer><a href="./index.html">返回游戏</a><span id="version">v0.1.0</span></footer>
+<script type="module" src="./tests.js"></script>
+</body></html>
